@@ -27,6 +27,7 @@ contract EuystacioSTAnchor {
 
     event Anchored(uint256 indexed id, bytes32 metricsHash, address indexed submitter);
     event Verified(uint256 indexed id, address indexed verifier);
+    event QuorumReached(uint256 indexed id, uint8 confirmations);
 
     modifier onlyAdmin() {
         require(msg.sender == admin, "not admin");
@@ -34,10 +35,13 @@ contract EuystacioSTAnchor {
     }
 
     constructor(bytes32 _rootCommit, address[] memory _council, uint8 _quorum) {
+        require(_quorum > 0, "quorum must be positive");
+        require(_council.length >= _quorum, "council size must meet quorum");
         admin = msg.sender;
         rootCommit = _rootCommit;
         councilQuorum = _quorum;
-        for (uint i=0;i<_council.length;i++) {
+        for (uint i = 0; i < _council.length; i++) {
+            require(_council[i] != address(0), "invalid council address");
             council[_council[i]] = true;
         }
     }
@@ -65,11 +69,13 @@ contract EuystacioSTAnchor {
         require(council[msg.sender], "not council");
         require(anchors[id].submitter != address(0), "no anchor");
         require(!confirmations[id][msg.sender], "already confirmed");
+        require(!anchors[id].verified, "already verified");
         confirmations[id][msg.sender] = true;
         confirmationCount[id] += 1;
         if (confirmationCount[id] >= councilQuorum) {
             anchors[id].verified = true;
             emit Verified(id, msg.sender);
+            emit QuorumReached(id, confirmationCount[id]);
         }
     }
 
