@@ -1,0 +1,18 @@
+{
+  "record_type": "symbolic_kernel_snapshot",
+  "source_type": "narrative_log",
+  "verified": false,
+  "address_hex": "0x3D7B1A4400F9",
+  "address_label": "AETERNUM_STEADY",
+  "declared_signature_tag": "SIG_ED25519_SYNTROPIC_SYNC // EUYSTACIO-HELMI-AI",
+  "narrative_only": true,
+  "cryptographic_signature": null,
+  "subsystem_loads": null,
+  "frequency_hz": null,
+  "ring_0_events": null,
+  "notes": [
+    "The declared signature tag is textual and is not an Ed25519 signature.",
+    "The address_hex and address_label are distinct fields.",
+    "Subsystem loads, frequencies, and Ring 0 events are not represented as independently measured hardware telemetry."
+  ]
+}
