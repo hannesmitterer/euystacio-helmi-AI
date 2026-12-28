@@ -1,0 +1,30 @@
+{
+  "schema": "euystacio.provenance.v1",
+  "entry_id": "AETERNUM_STEADY",
+  "document_id": "EUY-ACRD-001",
+  "display_prefix": "0x3D7B1A4400F9",
+  "canonicalization": "dag-cbor",
+  "payload_digest": {
+    "alg": "sha2-256",
+    "value": null,
+    "cid": null,
+    "multihash": null
+  },
+  "cryptographic_evidence": {
+    "ed25519_detached_signature_b64": null,
+    "public_key_fingerprint": null,
+    "public_key_id": null
+  },
+  "declared_parameters": {
+    "pi_NSR": 1.0000,
+    "S_gen_target_J_per_K": 0.0000,
+    "Gamma": 1.0000,
+    "f_0_Hz": 0.4320
+  },
+  "declaration_source": {
+    "system": "ChatGPT / GPT-6",
+    "source_type": "conversationally_generated_declaration",
+    "authenticated_openai_signature": null
+  },
+  "witnesses": []
+}
